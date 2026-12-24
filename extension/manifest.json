@@ -1,0 +1,40 @@
+{
+  "manifest_version": 3,
+  "name": "Clockie m1 + Tab Focus Extender",
+  "description": "Shows the minute's first digit as a recolourable SVG icon, with an optional 'Open link in new tab and go' right-click menu.",
+  "version": "3.0.5.9",
+  "version_name": "3.059",
+  "minimum_chrome_version": "109",
+  "key": "MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAtCUOy5d1E2LytCoKxIu7/wZKwwe48cMg6PG9N/WsNB5ARgVvLAADVoWWWkynX6e6ezF06QpBr8bYkIHkq05feHOmSVhkuYa08amUND8QD8yvvRNyqW7ZrAytPF1u2aFWMO+77WWoDM4ufaQBTKDLkoC6/fZRf5tvrxC6Y9UDGmkh/XPKQ2auYGAg3TF8hT1b3f0PFBWQHb9djqXzIkxtISMfWdQjKSl6bkGotry+y0TKSK5lndgfe0b3zRevDuhyRdcPKjEs8YFKSML7BmedvqF/u7zxnoNe578EE2UCdgpBNFuJRidXhZJwE8ud//Af/krYNqZGazKkLDckaBphDQIDAQAB",
+  "icons": {
+    "16": "assets/N3-16.png",
+    "32": "assets/N3-32.png",
+    "48": "assets/N3-48.png",
+    "128": "assets/N3-128.png"
+  },
+  "action": {
+    "default_title": "Clockie m1 + Tab Focus Extender",
+    "default_popup": "popup.html"
+  },
+  "options_ui": {
+    "page": "popup.html",
+    "open_in_tab": false
+  },
+  "permissions": [
+    "alarms",
+    "contextMenus",
+    "offscreen",
+    "storage"
+  ],
+  "background": {
+    "service_worker": "combined.js",
+    "type": "module"
+  },
+  "content_scripts": [
+    {
+      "matches": ["https://gemini.google.com/*"],
+      "js": ["content/gemini-enter-keys.js"],
+      "run_at": "document_idle"
+    }
+  ]
+}

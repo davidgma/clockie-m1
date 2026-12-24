@@ -1,0 +1,160 @@
+<!--
+  Copyright (C) 2026 David Ma
+  SPDX-License-Identifier: GPL-3.0-or-later
+
+  Purpose: Declarative markup for the Clockie m1 + Tab Focus Extender toolbar popup and options page.
+  Main use cases:
+  - Render the live minute-digit SVG preview, colour picker, hex input, and Red/Blue/Green presets.
+  - Render the accessible Yes/No switch controlling the 'Open link in new tab and go' context menu item.
+-->
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Clockie m1 + Tab Focus Extender</title>
+    <link rel="stylesheet" href="popup.css" />
+  </head>
+  <body>
+    <main class="popup-shell">
+      <header class="popup-header">
+        <div>
+          <h1 class="popup-title">Clockie m1 + Tab Focus Extender</h1>
+          <p class="popup-subtitle">Minute-digit SVG icon and link focus control</p>
+        </div>
+        <span id="minute-badge" class="minute-badge" title="Current minute and displayed SVG digit">
+          --
+        </span>
+      </header>
+
+      <!-- Section 1: Live SVG preview and real-time fill colour picker -->
+      <section class="card" aria-labelledby="icon-colour-heading">
+        <div class="card-header">
+          <h2 id="icon-colour-heading" class="card-title">SVG icon colour</h2>
+          <span id="colour-error-note" class="error-note" role="alert" aria-live="polite"></span>
+        </div>
+
+        <div class="preview-row">
+          <div id="svg-preview-box" class="svg-preview-box" aria-label="Live SVG digit preview"></div>
+
+          <div class="colour-controls">
+            <label for="colour-picker" class="control-label">
+              Choose or paste fill colour
+            </label>
+            <div class="picker-row">
+              <input
+                id="colour-picker"
+                type="color"
+                value="#FF0000"
+                class="colour-input"
+                aria-label="Choose SVG fill colour"
+              />
+              <input
+                id="hex-input"
+                type="text"
+                value="#FF0000"
+                maxlength="7"
+                spellcheck="false"
+                autocomplete="off"
+                placeholder="#FF0000"
+                class="hex-input"
+                aria-label="Hex colour code"
+              />
+            </div>
+
+            <div class="swatch-row" role="group" aria-label="Quick colour presets">
+              <button
+                type="button"
+                class="swatch-btn swatch-red"
+                data-colour="#FF0000"
+                aria-pressed="false"
+                title="Red (#FF0000)"
+              >
+                Red
+              </button>
+              <button
+                type="button"
+                class="swatch-btn swatch-blue"
+                data-colour="#2563EB"
+                aria-pressed="false"
+                title="Blue (#2563EB)"
+              >
+                Blue
+              </button>
+              <button
+                type="button"
+                class="swatch-btn swatch-green"
+                data-colour="#16A34A"
+                aria-pressed="false"
+                title="Green (#16A34A)"
+              >
+                Green
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Section 2: Yes/No slider for the 'Open link in new tab and go' context menu item -->
+      <section class="card" aria-labelledby="context-menu-heading">
+        <div class="toggle-row">
+          <div class="toggle-copy">
+            <h2 id="context-menu-heading" class="card-title">
+              Open link in new tab and go
+            </h2>
+            <p class="card-description">
+              Add a right-click link menu item that opens the link in a new tab and switches focus to it immediately.
+            </p>
+          </div>
+
+          <label class="slider-wrapper" for="context-menu-slider">
+            <input
+              id="context-menu-slider"
+              type="checkbox"
+              role="switch"
+              checked
+              aria-checked="true"
+              aria-labelledby="context-menu-heading"
+              class="slider-checkbox"
+            />
+            <span class="slider-track" aria-hidden="true">
+              <span class="slider-thumb"></span>
+            </span>
+            <span id="slider-status-text" class="slider-status">Yes</span>
+          </label>
+        </div>
+      </section>
+
+      <!-- Section 3: Yes/No slider for aligning Gemini Enter key behaviour with Google AI Studio -->
+      <section class="card" aria-labelledby="gemini-enter-heading">
+        <div class="toggle-row">
+          <div class="toggle-copy">
+            <h2 id="gemini-enter-heading" class="card-title">
+              Align Gemini enter keys
+            </h2>
+            <p class="card-description">
+              On gemini.google.com, use Enter for a new line and Ctrl+Enter (or Cmd+Enter on macOS) to send.
+            </p>
+          </div>
+
+          <label class="slider-wrapper" for="gemini-enter-slider">
+            <input
+              id="gemini-enter-slider"
+              type="checkbox"
+              role="switch"
+              aria-checked="false"
+              aria-labelledby="gemini-enter-heading"
+              class="slider-checkbox"
+            />
+            <span class="slider-track" aria-hidden="true">
+              <span class="slider-thumb"></span>
+            </span>
+            <span id="gemini-slider-status-text" class="slider-status">No</span>
+          </label>
+        </div>
+      </section>
+    </main>
+
+    <script type="module" src="popup.js"></script>
+  </body>
+</html>

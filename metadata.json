@@ -1,0 +1,6 @@
+{
+  "name": "Clockie m1 + Tab Focus Extender",
+  "description": "Manifest V3 Chrome extension featuring custom SVG minute-digit toolbar icons with a real-time colour picker and an optional 'Open link in new tab and go' context menu item.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

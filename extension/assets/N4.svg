@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" width="100" height="100">
+  <defs>
+    <!-- Matching left-shifted drop shadow filter -->
+    <filter id="left-shadow" x="-30%" y="-20%" width="160%" height="140%">
+      <feDropShadow dx="-2.5" dy="0.5" stdDeviation="2.2" flood-color="#000000" flood-opacity="0.45" />
+    </filter>
+  </defs>
+
+  <!-- Crisp compound-path '4' aligned to whole-number coordinates and matching the 16-unit stem weight -->
+  <path fill-rule="evenodd" d="M 52 3 
+       H 68 
+       V 62 
+       H 82 
+       V 76 
+       H 68 
+       V 97 
+       H 52 
+       V 76 
+       H 14 
+       V 60 
+       L 52 3 Z 
+       M 52 24 
+       L 28 62 
+       H 52 
+       V 24 Z" fill="#FF0000" filter="url(#left-shadow)" />
+</svg>

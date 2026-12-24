@@ -1,0 +1,18 @@
+<!--
+  Copyright (C) 2026 David Ma
+  SPDX-License-Identifier: GPL-3.0-or-later
+
+  Purpose: Minimal hidden MV3 offscreen HTML document hosting offscreen.js for DOM/SVG rasterization.
+  Main use cases:
+  - Provide DOMParser and Canvas 2D APIs to the MV3 background service worker when rendering Nx.svg icons.
+-->
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Clockie Offscreen SVG Renderer</title>
+  </head>
+  <body>
+    <script type="module" src="offscreen.js"></script>
+  </body>
+</html>

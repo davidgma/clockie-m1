@@ -1,0 +1,340 @@
+/*
+ * Copyright (C) 2026 David Ma
+ * SPDX-License-Identifier: GPL-3.0-or-later
+ *
+ * Purpose: Stylesheet for the extension toolbar popup and embedded options UI.
+ * Main use cases:
+ * - Style the compact popup card layout, live SVG preview box, colour controls, and Yes/No switch
+ *   using blue, green, and red accents with selectable text and keyboard focus indicators.
+ */
+
+:root {
+  --bg-page: #f8fafc;
+  --bg-card: #ffffff;
+  --border-subtle: #dbe4ee;
+  --text-primary: #0f172a;
+  --text-secondary: #475569;
+  --accent-blue: #2563eb;
+  --accent-green: #16a34a;
+  --accent-red: #dc2626;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  /* Keeps the toolbar popup compact at 356px while expanding cleanly inside Chrome's options_ui modal. */
+  min-width: 356px;
+  width: 100%;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  background-color: var(--bg-page);
+  color: var(--text-primary);
+  line-height: 1.45;
+}
+
+.popup-shell {
+  max-width: 480px;
+  margin: 0 auto;
+  padding: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.popup-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.popup-title {
+  margin: 0;
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--text-primary);
+}
+
+.popup-subtitle {
+  margin: 2px 0 0;
+  font-size: 12px;
+  color: var(--text-secondary);
+}
+
+.minute-badge {
+  flex-shrink: 0;
+  padding: 4px 8px;
+  border-radius: 6px;
+  background-color: #eff6ff;
+  border: 1px solid #bfdbfe;
+  color: #1e40af;
+  font-size: 12px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+.card {
+  background-color: var(--bg-card);
+  border: 1px solid var(--border-subtle);
+  border-radius: 10px;
+  padding: 12px;
+}
+
+.card-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+
+.card-title {
+  margin: 0;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.card-description {
+  margin: 4px 0 0;
+  font-size: 12px;
+  color: var(--text-secondary);
+}
+
+.error-note {
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--accent-red);
+}
+
+.preview-row {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.svg-preview-box {
+  width: 78px;
+  height: 78px;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 10px;
+  background: linear-gradient(135deg, #f1f5f9 0%, #e2e8f0 100%);
+  border: 1px solid #cbd5e1;
+  padding: 8px;
+}
+
+.svg-preview-box svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.colour-controls {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+.control-label {
+  font-size: 12px;
+  color: var(--text-secondary);
+}
+
+.picker-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.colour-input {
+  width: 44px;
+  height: 30px;
+  padding: 2px;
+  border: 1px solid #cbd5e1;
+  border-radius: 6px;
+  background-color: #ffffff;
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+.colour-input:hover {
+  border-color: var(--accent-blue);
+}
+
+.colour-input:focus-visible {
+  outline: 2px solid var(--accent-blue);
+  outline-offset: 2px;
+}
+
+.hex-input {
+  flex: 1;
+  min-width: 0;
+  height: 30px;
+  padding: 4px 8px;
+  border: 1px solid #cbd5e1;
+  border-radius: 6px;
+  background-color: #f8fafc;
+  color: var(--text-primary);
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.hex-input:hover {
+  border-color: #94a3b8;
+}
+
+.hex-input:focus-visible {
+  outline: 2px solid var(--accent-blue);
+  outline-offset: 1px;
+  background-color: #ffffff;
+}
+
+.hex-input.is-invalid {
+  border-color: var(--accent-red);
+  background-color: #fef2f2;
+}
+
+.swatch-row {
+  display: flex;
+  gap: 6px;
+}
+
+.swatch-btn {
+  flex: 1;
+  padding: 4px 6px;
+  border-radius: 6px;
+  border: 1px solid transparent;
+  font-size: 11px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.swatch-btn:focus-visible {
+  outline: 2px solid var(--accent-blue);
+  outline-offset: 2px;
+}
+
+.swatch-red {
+  background-color: #fef2f2;
+  border-color: #fca5a5;
+  color: #b91c1c;
+}
+
+.swatch-red:hover {
+  background-color: #fee2e2;
+  border-color: #f87171;
+}
+
+.swatch-red[aria-pressed="true"] {
+  border-color: var(--accent-red);
+  box-shadow: inset 0 0 0 1px var(--accent-red);
+}
+
+.swatch-blue {
+  background-color: #eff6ff;
+  border-color: #93c5fd;
+  color: #1d4ed8;
+}
+
+.swatch-blue:hover {
+  background-color: #dbeafe;
+  border-color: #60a5fa;
+}
+
+.swatch-blue[aria-pressed="true"] {
+  border-color: var(--accent-blue);
+  box-shadow: inset 0 0 0 1px var(--accent-blue);
+}
+
+.swatch-green {
+  background-color: #f0fdf4;
+  border-color: #86efac;
+  color: #15803d;
+}
+
+.swatch-green:hover {
+  background-color: #dcfce7;
+  border-color: #4ade80;
+}
+
+.swatch-green[aria-pressed="true"] {
+  border-color: var(--accent-green);
+  box-shadow: inset 0 0 0 1px var(--accent-green);
+}
+
+/* Yes/No slider switch styling */
+.toggle-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.toggle-copy {
+  flex: 1;
+}
+
+.slider-wrapper {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+.slider-checkbox {
+  position: absolute;
+  opacity: 0;
+  width: 1px;
+  height: 1px;
+}
+
+.slider-track {
+  position: relative;
+  width: 48px;
+  height: 26px;
+  border-radius: 9999px;
+  background-color: var(--accent-red);
+  transition: background-color 0.18s ease;
+  display: inline-block;
+}
+
+.slider-thumb {
+  position: absolute;
+  top: 3px;
+  left: 3px;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background-color: #ffffff;
+  box-shadow: 0 1px 3px rgba(15, 23, 42, 0.28);
+  transition: transform 0.18s ease;
+}
+
+.slider-checkbox:checked + .slider-track {
+  background-color: var(--accent-green);
+}
+
+.slider-checkbox:checked + .slider-track .slider-thumb {
+  transform: translateX(22px);
+}
+
+.slider-checkbox:focus-visible + .slider-track {
+  outline: 2px solid var(--accent-blue);
+  outline-offset: 2px;
+}
+
+.slider-status {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--text-secondary);
+}

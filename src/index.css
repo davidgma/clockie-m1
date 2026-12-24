@@ -1,0 +1,10 @@
+/**
+ * Copyright (C) 2026 David Ma
+ * SPDX-License-Identifier: GPL-3.0-or-later
+ *
+ * Purpose: Global Tailwind CSS v4 entry stylesheet for the extension downloader SPA.
+ * Main use cases:
+ * - Load Tailwind utility layers without disabling browser text selection (`user-select` remains default).
+ */
+
+@import "tailwindcss";
